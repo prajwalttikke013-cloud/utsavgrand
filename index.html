@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UtsavGrand — Banquet & Event Halls</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#d97706',
+              600: '#b45309',
+              700: '#92400e',
+              800: '#78350f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-2">
+        <i data-lucide="sparkles" class="w-6 h-6 text-brand-600"></i>
+        <span class="text-xl font-bold font-serif text-stone-900 tracking-tight">UtsavGrand</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-stone-600">
+        <a href="#halls" class="hover:text-brand-600 transition">Halls &amp; Tariffs</a>
+        <a href="#amenities" class="hover:text-brand-600 transition">Amenities</a>
+        <a href="#contact" class="hover:text-brand-600 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-2">
+        <button id="manageHallsBtn" onclick="openHallManagerModal()" class="hidden px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold transition">
+          Manage Tariffs
+        </button>
+        <button id="loginBtn" onclick="openLoginModal()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition">
+          Owner Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative bg-stone-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
+      <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold mb-3">Weddings &bull; Receptions &bull; Corporate Events</p>
+      <h1 class="text-4xl sm:text-5xl font-bold font-serif tracking-tight mb-4">Celebrate Life's Grand Moments</h1>
+      <p class="max-w-xl mx-auto text-stone-300 text-sm sm:text-base mb-8">
+        Spacious air-conditioned banquet halls, flexible morning, evening, and full-day tariffs, and seamless hospitality for unforgettable gatherings.
+      </p>
+      <a href="#halls" class="inline-flex items-center px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+        Explore Halls &amp; Tariffs
+        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- HALLS & TARIFFS -->
+  <section id="halls" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <h2 class="text-3xl font-bold font-serif text-stone-900">Our Halls &amp; Tariffs</h2>
+        <p class="text-sm text-stone-500 mt-1">Live pricing synced directly from the cloud.</p>
+      </div>
+    </div>
+
+    <!-- firebase-app.js can populate this container dynamically -->
+    <div id="hallsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold font-serif text-stone-900">Royal Grand Hall</h3>
+          <span class="text-xs font-medium bg-brand-50 text-brand-700 px-2.5 py-1 rounded-full">Up to 800 guests</span>
+        </div>
+        <p class="text-xs text-stone-500 mb-4">Pillarless main banquet hall ideal for weddings &amp; receptions.</p>
+        <div class="space-y-2 text-sm border-t border-stone-100 pt-4">
+          <div class="flex justify-between"><span class="text-stone-500">Morning</span><span class="font-semibold">₹35,000</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Evening</span><span class="font-semibold">₹45,000</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Full Day</span><span class="font-semibold text-brand-700">₹70,000</span></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold font-serif text-stone-900">Emerald Lawn &amp; Hall</h3>
+          <span class="text-xs font-medium bg-brand-50 text-brand-700 px-2.5 py-1 rounded-full">Up to 500 guests</span>
+        </div>
+        <p class="text-xs text-stone-500 mb-4">Indoor-outdoor space suited for engagements &amp; sangeet nights.</p>
+        <div class="space-y-2 text-sm border-t border-stone-100 pt-4">
+          <div class="flex justify-between"><span class="text-stone-500">Morning</span><span class="font-semibold">₹25,000</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Evening</span><span class="font-semibold">₹32,000</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Full Day</span><span class="font-semibold text-brand-700">₹50,000</span></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold font-serif text-stone-900">Pearl Conference Hall</h3>
+          <span class="text-xs font-medium bg-brand-50 text-brand-700 px-2.5 py-1 rounded-full">Up to 200 guests</span>
+        </div>
+        <p class="text-xs text-stone-500 mb-4">Modern space for corporate meets, naming ceremonies &amp; birthdays.</p>
+        <div class="space-y-2 text-sm border-t border-stone-100 pt-4">
+          <div class="flex justify-between"><span class="text-stone-500">Morning</span><span class="font-semibold">₹12,000</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Evening</span><span class="font-semibold">₹15,000</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Full Day</span><span class="font-semibold text-brand-700">₹24,000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section id="amenities" class="bg-white border-y border-stone-200 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+      <div>
+        <i data-lucide="wind" class="w-6 h-6 text-brand-600 mx-auto mb-2"></i>
+        <p class="text-sm font-semibold text-stone-900">Central AC</p>
+      </div>
+      <div>
+        <i data-lucide="car" class="w-6 h-6 text-brand-600 mx-auto mb-2"></i>
+        <p class="text-sm font-semibold text-stone-900">Ample Parking</p>
+      </div>
+      <div>
+        <i data-lucide="zap" class="w-6 h-6 text-brand-600 mx-auto mb-2"></i>
+        <p class="text-sm font-semibold text-stone-900">Power Backup</p>
+      </div>
+      <div>
+        <i data-lucide="utensils" class="w-6 h-6 text-brand-600 mx-auto mb-2"></i>
+        <p class="text-sm font-semibold text-stone-900">Catering Kitchen</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+    <p>&copy; 2026 UtsavGrand. All rights reserved.</p>
+    <p>Bookings &amp; Inquiries: <span class="text-stone-700 font-medium">owner@utsavgrand.com</span></p>
+  </footer>
+
+  <!-- MODAL: OWNER LOGIN -->
+  <div id="loginModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-xl font-bold font-serif text-stone-900 mb-1">Owner Portal Login</h3>
+      <p class="text-xs text-stone-500 mb-4">Sign in with your Firebase owner account</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Owner Email</label>
+          <input type="email" id="loginEmail" placeholder="owner@utsavgrand.com" required class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm">Login to Portal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE HALL TARIFFS -->
+  <div id="hallManagerModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl relative">
+      <button onclick="closeHallManagerModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-xl font-bold font-serif text-stone-900 mb-4">Manage Hall Tariffs</h3>
+      <form onsubmit="handleSaveHall(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Select Hall</label>
+          <select id="hmHallSelect" onchange="loadHallIntoEditor()" class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2 bg-stone-50"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Hall Name</label>
+            <input type="text" id="hmName" required class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Max Capacity</label>
+            <input type="number" id="hmCapacity" required class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Morning (₹)</label>
+            <input type="number" id="hmMorning" required class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Evening (₹)</label>
+            <input type="number" id="hmEvening" required class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Full Day (₹)</label>
+            <input type="number" id="hmFullDay" required class="w-full text-sm rounded-xl border border-stone-200 px-3 py-2">
+          </div>
+        </div>
+        <div class="flex justify-end space-x-2 pt-3 border-t border-stone-200">
+          <button type="button" onclick="closeHallManagerModal()" class="px-4 py-2 rounded-xl border border-stone-200 text-sm">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold">Save to Cloud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Initialize icons & basic modal toggle helpers -->
+  <script>
+    lucide.createIcons();
+
+    window.openLoginModal = function () {
+      document.getElementById('loginModal').classList.remove('hidden');
+    };
+    window.closeLoginModal = function () {
+      document.getElementById('loginModal').classList.add('hidden');
+    };
+    window.openHallManagerModal = function () {
+      document.getElementById('hallManagerModal').classList.remove('hidden');
+    };
+    window.closeHallManagerModal = function () {
+      document.getElementById('hallManagerModal').classList.add('hidden');
+    };
+  </script>
+
+  <!-- Firebase App Module -->
+  <script type="module" src="./firebase-app.js"></script>
+</body>
+</html>
